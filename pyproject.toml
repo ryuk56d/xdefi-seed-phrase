@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xdefi-seed-phrase"
+version = "1.0.0"
+description = "Offline toolkit for BIP39 seed phrase validation and wallet backup scanning"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+xdefi-seed = "xdefiseed.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
