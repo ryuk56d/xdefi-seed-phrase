@@ -5,3 +5,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from typing import List, Optional, Sequence
+
+from .phrase import (
+    DEFAULT_DERIVATION_PATH,
+    derive_fingerprint,
+    load_wordlist,
+    parse_derivation_path,
+    scan_backup,
