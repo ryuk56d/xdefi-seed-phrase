@@ -5,3 +5,10 @@ import unittest
 
 from xdefiseed.cli import run
 from xdefiseed.phrase import (
+    checksum_bits,
+    derive_fingerprint,
+    parse_derivation_path,
+    phrase_to_seed,
+    scan_backup,
+    split_lines,
+    validate_phrase,
