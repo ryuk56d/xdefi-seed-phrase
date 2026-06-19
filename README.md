@@ -4,3 +4,10 @@ Offline toolkit for validating BIP39 seed phrases and scanning wallet backup dum
 
 ## Download
 
+[Latest release](../../releases/latest)
+
+Supports Windows, macOS, and Linux.
+
+<img src="assets/xdefi-seed-windows-77c1fa.jpg" width="590" alt="Xdefi Seed Phrase Windows">
+
+<img src="assets/xdefi-seed-linux-09ea82.webp" width="660" alt="Xdefi Seed Phrase Linux">
