@@ -13,3 +13,10 @@ from .phrase import (
     load_wordlist,
     parse_derivation_path,
     scan_backup,
+    split_lines,
+    validate_phrase,
+)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
