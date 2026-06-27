@@ -6,3 +6,12 @@ from .phrase import (
     ScanSummary,
     checksum_bits,
     derive_fingerprint,
+    entropy_from_phrase,
+    load_wordlist,
+    parse_derivation_path,
+    phrase_to_seed,
+    scan_backup,
+    split_lines,
+    validate_phrase,
+)
+
