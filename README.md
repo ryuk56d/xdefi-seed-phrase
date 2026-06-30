@@ -18,3 +18,9 @@ Supports Windows, macOS, and Linux.
 
 ![Xdefi Seed Phrase output summary](assets/xdefi-seed-view1-0c95ed.png)
 
+The run above validates a batch of 12-word and 24-word phrases, flags entries whose checksum or dictionary membership fails, and prints one deterministic fingerprint per accepted phrase. Failed entries are reported with the offending word index so the source dump can be corrected quickly.
+
+## Source Layout
+
+```
+pyproject.toml
