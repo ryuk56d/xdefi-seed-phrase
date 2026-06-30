@@ -12,3 +12,10 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
+DEFAULT_WORDLIST_SIZE = 2048
+VALID_LENGTHS = (12, 15, 18, 21, 24)
+PBKDF2_ROUNDS = 2048
+DEFAULT_DERIVATION_PATH = "m/44'/60'/0'/0/0"
+
+_WHITESPACE = re.compile(r"\s+")
+
