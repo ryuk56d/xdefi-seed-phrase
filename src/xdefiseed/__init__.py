@@ -15,3 +15,12 @@ from .phrase import (
     validate_phrase,
 )
 
+__version__ = "1.0.0"
+
+__all__ = [
+    "DEFAULT_WORDLIST_SIZE",
+    "PhraseReport",
+    "ScanSummary",
+    "checksum_bits",
+    "derive_fingerprint",
+    "entropy_from_phrase",
