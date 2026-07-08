@@ -20,3 +20,10 @@ from .phrase import (
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
+        prog="xdefi-seed-phrase",
+        description="Offline BIP39 phrase validation and wallet backup scanning.",
+    )
+    parser.add_argument(
+        "phrase",
+        nargs="*",
+        help="candidate phrase words, or a path to a backup dump file",
