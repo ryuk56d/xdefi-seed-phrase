@@ -19,3 +19,10 @@ DEFAULT_DERIVATION_PATH = "m/44'/60'/0'/0/0"
 
 _WHITESPACE = re.compile(r"\s+")
 
+
+@dataclass(frozen=True)
+class PhraseReport:
+    """Outcome of validating a single candidate phrase."""
+
+    phrase: str
+    word_count: int
