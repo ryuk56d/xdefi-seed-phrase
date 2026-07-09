@@ -12,3 +12,10 @@ from xdefiseed.phrase import (
     scan_backup,
     split_lines,
     validate_phrase,
+)
+
+
+def sample_wordlist() -> list:
+    """Build a deterministic 2048 entry wordlist for checksum tests."""
+    return ["word%04d" % index for index in range(2048)]
+
