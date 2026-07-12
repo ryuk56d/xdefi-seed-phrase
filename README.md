@@ -24,3 +24,9 @@ The run above validates a batch of 12-word and 24-word phrases, flags entries wh
 
 ```
 pyproject.toml
+src/xdefiseed/__init__.py
+src/xdefiseed/phrase.py
+src/xdefiseed/cli.py
+tests/test_phrase.py
+```
+
