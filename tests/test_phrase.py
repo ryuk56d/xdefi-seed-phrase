@@ -19,3 +19,10 @@ def sample_wordlist() -> list:
     """Build a deterministic 2048 entry wordlist for checksum tests."""
     return ["word%04d" % index for index in range(2048)]
 
+
+def build_phrase(entropy: bytes, wordlist) -> str:
+    """Encode raw entropy into a checksummed phrase using the given wordlist."""
+    digest = hashlib.sha256(entropy).digest()
+    bitstring = format(int.from_bytes(entropy, "big"), "0%db" % (len(entropy) * 8))
+    bitstring += format(digest[0], "08b")[: len(entropy) * 8 // 32]
+    indices = [
