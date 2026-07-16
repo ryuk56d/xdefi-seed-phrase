@@ -26,3 +26,10 @@ class PhraseReport:
 
     phrase: str
     word_count: int
+    valid: bool
+    reason: str = ""
+    entropy_hex: str = ""
+    checksum_ok: bool = False
+
+
+def normalize_phrase(text: str) -> str:
