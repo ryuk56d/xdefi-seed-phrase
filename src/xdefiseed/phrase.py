@@ -33,3 +33,10 @@ class PhraseReport:
 
 
 def normalize_phrase(text: str) -> str:
+    """Normalize a candidate phrase to NFKD with single spaces."""
+    folded = unicodedata.normalize("NFKD", text or "")
+    return _WHITESPACE.sub(" ", folded.strip())
+
+
+def load_wordlist(path: str) -> List[str]:
+    """Load a BIP39 style wordlist from disk, one word per line."""
