@@ -26,3 +26,10 @@ def build_phrase(entropy: bytes, wordlist) -> str:
     bitstring = format(int.from_bytes(entropy, "big"), "0%db" % (len(entropy) * 8))
     bitstring += format(digest[0], "08b")[: len(entropy) * 8 // 32]
     indices = [
+        int(bitstring[i : i + 11], 2) for i in range(0, len(bitstring), 11)
+    ]
+    return " ".join(wordlist[i] for i in indices)
+
+
+class PhraseValidationTests(unittest.TestCase):
+    def test_checksum_roundtrip_and_seed_derivation(self):
