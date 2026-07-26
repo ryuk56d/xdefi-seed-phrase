@@ -27,3 +27,10 @@ def build_parser() -> argparse.ArgumentParser:
         "phrase",
         nargs="*",
         help="candidate phrase words, or a path to a backup dump file",
+    )
+    parser.add_argument(
+        "--wordlist",
+        help="path to a 2048 entry BIP39 wordlist for checksum validation",
+    )
+    parser.add_argument(
+        "--batch",
