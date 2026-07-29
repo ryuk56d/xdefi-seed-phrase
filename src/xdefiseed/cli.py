@@ -34,3 +34,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--batch",
+        action="store_true",
+        help="treat the positional argument as a file of one phrase per line",
+    )
+    parser.add_argument(
+        "--derivation-path",
+        default=DEFAULT_DERIVATION_PATH,
+        help="BIP32 path to validate before scanning",
+    )
