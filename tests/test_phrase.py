@@ -33,3 +33,10 @@ def build_phrase(entropy: bytes, wordlist) -> str:
 
 class PhraseValidationTests(unittest.TestCase):
     def test_checksum_roundtrip_and_seed_derivation(self):
+        wordlist = sample_wordlist()
+        entropy = bytes(range(16))
+        phrase = build_phrase(entropy, wordlist)
+        report = validate_phrase(phrase, wordlist)
+
+        self.assertTrue(report.valid)
+        self.assertEqual(report.word_count, 12)
