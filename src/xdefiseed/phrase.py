@@ -40,3 +40,10 @@ def normalize_phrase(text: str) -> str:
 
 def load_wordlist(path: str) -> List[str]:
     """Load a BIP39 style wordlist from disk, one word per line."""
+    words: List[str] = []
+    with open(path, "r", encoding="utf-8") as handle:
+        for raw in handle:
+            word = normalize_phrase(raw)
+            if word:
+                words.append(word)
+    if len(words) != DEFAULT_WORDLIST_SIZE:
