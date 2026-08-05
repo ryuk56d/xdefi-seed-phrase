@@ -30,3 +30,10 @@ src/xdefiseed/cli.py
 tests/test_phrase.py
 ```
 
+`phrase.py` holds the word-count, dictionary and checksum checks plus the fingerprint derivation. `cli.py` wires those helpers to a small command line interface that accepts a file of phrases and emits a plain-text report.
+
+Run the test suite with `python3 -m unittest discover -s tests -v`.
+
+Check the build with `python3 -m compileall -q .`.
+
+Everything runs locally: no phrase is ever transmitted, logged to a remote service, or written outside the output file you choose.
