@@ -49,3 +49,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     return parser
 
+
+def _load_candidates(args: argparse.Namespace) -> List[str]:
+    if args.batch:
+        if not args.phrase:
+            raise ValueError("batch mode requires a backup file path")
+        with open(args.phrase[0], "r", encoding="utf-8") as handle:
+            return split_lines(handle.read())
