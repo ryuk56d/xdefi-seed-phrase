@@ -42,3 +42,10 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_DERIVATION_PATH,
         help="BIP32 path to validate before scanning",
     )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="emit machine readable JSON instead of a text summary",
+    )
+    return parser
+
