@@ -47,3 +47,10 @@ def load_wordlist(path: str) -> List[str]:
             if word:
                 words.append(word)
     if len(words) != DEFAULT_WORDLIST_SIZE:
+        raise ValueError(
+            "wordlist must contain exactly %d entries, got %d"
+            % (DEFAULT_WORDLIST_SIZE, len(words))
+        )
+    if len(set(words)) != len(words):
+        raise ValueError("wordlist contains duplicate entries")
+    return words
