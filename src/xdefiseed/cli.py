@@ -56,3 +56,11 @@ def _load_candidates(args: argparse.Namespace) -> List[str]:
             raise ValueError("batch mode requires a backup file path")
         with open(args.phrase[0], "r", encoding="utf-8") as handle:
             return split_lines(handle.read())
+    return [" ".join(args.phrase)]
+
+
+def run(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+
+    try:
