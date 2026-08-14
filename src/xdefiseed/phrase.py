@@ -54,3 +54,10 @@ def load_wordlist(path: str) -> List[str]:
     if len(set(words)) != len(words):
         raise ValueError("wordlist contains duplicate entries")
     return words
+
+
+def checksum_bits(word_count: int) -> int:
+    """Number of checksum bits implied by a BIP39 word count."""
+    if word_count not in VALID_LENGTHS:
+        raise ValueError("unsupported word count: %d" % word_count)
+    return word_count * 11 // 33
