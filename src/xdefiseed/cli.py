@@ -64,3 +64,10 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     try:
+        parse_derivation_path(args.derivation_path)
+        wordlist = load_wordlist(args.wordlist) if args.wordlist else None
+        candidates = _load_candidates(args)
+    except (OSError, ValueError) as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return 2
+
