@@ -40,3 +40,11 @@ class PhraseValidationTests(unittest.TestCase):
 
         self.assertTrue(report.valid)
         self.assertEqual(report.word_count, 12)
+        self.assertEqual(report.entropy_hex, entropy.hex())
+        self.assertEqual(checksum_bits(12), 4)
+
+        seed = phrase_to_seed(phrase)
+        self.assertEqual(len(seed), 64)
+        self.assertEqual(seed, phrase_to_seed("  " + phrase + "  "))
+        self.assertEqual(len(derive_fingerprint(phrase)), 16)
+
