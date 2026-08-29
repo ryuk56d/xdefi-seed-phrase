@@ -71,3 +71,10 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         print("error: %s" % exc, file=sys.stderr)
         return 2
 
+    if not candidates:
+        print("error: no candidate phrases found", file=sys.stderr)
+        return 2
+
+    summary = scan_backup(candidates, wordlist)
+
+    if args.json:
