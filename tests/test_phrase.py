@@ -48,3 +48,10 @@ class PhraseValidationTests(unittest.TestCase):
         self.assertEqual(seed, phrase_to_seed("  " + phrase + "  "))
         self.assertEqual(len(derive_fingerprint(phrase)), 16)
 
+    def test_invalid_checksum_and_unknown_word_are_rejected(self):
+        wordlist = sample_wordlist()
+        entropy = bytes(range(16))
+        phrase = build_phrase(entropy, wordlist)
+        words = phrase.split(" ")
+        words[-1] = wordlist[(wordlist.index(words[-1]) + 1) % len(wordlist)]
+        tampered = " ".join(words)
