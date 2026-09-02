@@ -78,3 +78,10 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
     summary = scan_backup(candidates, wordlist)
 
     if args.json:
+        print(json.dumps(summary.as_dict(), indent=2, sort_keys=True))
+        return 0 if summary.valid else 1
+
+    print("scanned=%d valid=%d invalid=%d" % (summary.scanned, summary.valid, summary.invalid))
+    for report in summary.findings:
+        print(
+            "valid words=%d fingerprint=%s"
