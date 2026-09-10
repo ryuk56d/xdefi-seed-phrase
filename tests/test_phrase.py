@@ -55,3 +55,10 @@ class PhraseValidationTests(unittest.TestCase):
         words = phrase.split(" ")
         words[-1] = wordlist[(wordlist.index(words[-1]) + 1) % len(wordlist)]
         tampered = " ".join(words)
+
+        self.assertFalse(validate_phrase(tampered, wordlist).valid)
+        self.assertFalse(validate_phrase("word0000 " * 11 + "zzzz", wordlist).valid)
+        self.assertFalse(validate_phrase("word0000 " * 5, wordlist).valid)
+
+    def test_batch_scan_and_derivation_path(self):
+        wordlist = sample_wordlist()
