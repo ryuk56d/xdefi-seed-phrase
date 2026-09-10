@@ -85,3 +85,11 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
     for report in summary.findings:
         print(
             "valid words=%d fingerprint=%s"
+            % (report.word_count, derive_fingerprint(report.phrase))
+        )
+    if not summary.valid:
+        for candidate in candidates:
+            report = validate_phrase(candidate, wordlist)
+            print("invalid reason=%s" % report.reason, file=sys.stderr)
+    return 0 if summary.valid else 1
+
