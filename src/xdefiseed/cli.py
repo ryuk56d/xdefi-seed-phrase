@@ -93,3 +93,10 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
             print("invalid reason=%s" % report.reason, file=sys.stderr)
     return 0 if summary.valid else 1
 
+
+def main() -> None:
+    raise SystemExit(run())
+
+
+if __name__ == "__main__":
+    main()
