@@ -62,3 +62,10 @@ class PhraseValidationTests(unittest.TestCase):
 
     def test_batch_scan_and_derivation_path(self):
         wordlist = sample_wordlist()
+        entropy = bytes(range(16))
+        phrase = build_phrase(entropy, wordlist)
+        dump = phrase + "\n" + "word0000 " * 11 + "zzzz\n"
+
+        summary = scan_backup(split_lines(dump), wordlist)
+        self.assertEqual(summary.scanned, 2)
+        self.assertEqual(summary.valid, 1)
