@@ -61,3 +61,10 @@ def checksum_bits(word_count: int) -> int:
     if word_count not in VALID_LENGTHS:
         raise ValueError("unsupported word count: %d" % word_count)
     return word_count * 11 // 33
+
+
+def _entropy_bits(word_count: int) -> int:
+    return word_count * 11 - checksum_bits(word_count)
+
+
+def validate_phrase(
