@@ -68,3 +68,10 @@ def _entropy_bits(word_count: int) -> int:
 
 
 def validate_phrase(
+    phrase: str,
+    wordlist: Optional[Sequence[str]] = None,
+) -> PhraseReport:
+    """Validate word count, dictionary membership and the BIP39 checksum.
+
+    When ``wordlist`` is omitted only the structural checks run, which keeps
+    the function usable for quick triage of large backup dumps.
