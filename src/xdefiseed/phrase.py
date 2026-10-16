@@ -75,3 +75,10 @@ def validate_phrase(
 
     When ``wordlist`` is omitted only the structural checks run, which keeps
     the function usable for quick triage of large backup dumps.
+    """
+    normalized = normalize_phrase(phrase)
+    words = normalized.split(" ") if normalized else []
+    count = len(words)
+
+    if count not in VALID_LENGTHS:
+        return PhraseReport(normalized, count, False, "unsupported word count")
