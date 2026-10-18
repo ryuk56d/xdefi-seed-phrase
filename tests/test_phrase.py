@@ -69,3 +69,10 @@ class PhraseValidationTests(unittest.TestCase):
         summary = scan_backup(split_lines(dump), wordlist)
         self.assertEqual(summary.scanned, 2)
         self.assertEqual(summary.valid, 1)
+        self.assertEqual(summary.invalid, 1)
+        self.assertEqual(len(summary.findings), 1)
+        self.assertEqual(parse_derivation_path("m/44'/60'/0'/0/0")[0], 2 ** 31 + 44)
+
+    def test_cli_exit_codes(self):
+        wordlist = sample_wordlist()
+        entropy = bytes(range(16))
