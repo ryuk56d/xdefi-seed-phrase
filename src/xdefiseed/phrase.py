@@ -82,3 +82,10 @@ def validate_phrase(
 
     if count not in VALID_LENGTHS:
         return PhraseReport(normalized, count, False, "unsupported word count")
+
+    if wordlist is None:
+        return PhraseReport(normalized, count, True, "structural check only")
+
+    index_of: Dict[str, int] = {word: i for i, word in enumerate(wordlist)}
+    indices: List[int] = []
+    for word in words:
