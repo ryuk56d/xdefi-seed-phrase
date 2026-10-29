@@ -89,3 +89,10 @@ def validate_phrase(
     index_of: Dict[str, int] = {word: i for i, word in enumerate(wordlist)}
     indices: List[int] = []
     for word in words:
+        if word not in index_of:
+            return PhraseReport(normalized, count, False, "unknown word: %s" % word)
+        indices.append(index_of[word])
+
+    bitstring = "".join(format(i, "011b") for i in indices)
+    entropy_len = _entropy_bits(count)
+    entropy_bits = bitstring[:entropy_len]
