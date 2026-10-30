@@ -96,3 +96,10 @@ def validate_phrase(
     bitstring = "".join(format(i, "011b") for i in indices)
     entropy_len = _entropy_bits(count)
     entropy_bits = bitstring[:entropy_len]
+    checksum_bits_value = bitstring[entropy_len:]
+
+    entropy = int(entropy_bits, 2).to_bytes(entropy_len // 8, "big")
+    digest = hashlib.sha256(entropy).digest()
+    expected = format(digest[0], "08b")[: len(checksum_bits_value)]
+
+    if checksum_bits_value != expected:
