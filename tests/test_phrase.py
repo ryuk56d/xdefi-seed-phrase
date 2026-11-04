@@ -76,3 +76,10 @@ class PhraseValidationTests(unittest.TestCase):
     def test_cli_exit_codes(self):
         wordlist = sample_wordlist()
         entropy = bytes(range(16))
+        phrase = build_phrase(entropy, wordlist)
+        self.assertEqual(run([phrase]), 0)
+        self.assertEqual(run(["word0000"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
