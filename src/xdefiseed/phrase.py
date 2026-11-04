@@ -103,3 +103,11 @@ def validate_phrase(
     expected = format(digest[0], "08b")[: len(checksum_bits_value)]
 
     if checksum_bits_value != expected:
+        return PhraseReport(normalized, count, False, "checksum mismatch")
+
+    return PhraseReport(
+        normalized,
+        count,
+        True,
+        "ok",
+        entropy.hex(),
