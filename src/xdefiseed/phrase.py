@@ -111,3 +111,10 @@ def validate_phrase(
         True,
         "ok",
         entropy.hex(),
+        True,
+    )
+
+
+def entropy_from_phrase(
+    phrase: str,
+    wordlist: Sequence[str],
