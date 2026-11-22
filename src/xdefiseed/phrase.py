@@ -118,3 +118,10 @@ def validate_phrase(
 def entropy_from_phrase(
     phrase: str,
     wordlist: Sequence[str],
+) -> bytes:
+    """Return the raw entropy bytes for a valid phrase."""
+    report = validate_phrase(phrase, wordlist)
+    if not report.valid:
+        raise ValueError("invalid phrase: %s" % report.reason)
+    return bytes.fromhex(report.entropy_hex)
+
