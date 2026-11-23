@@ -125,3 +125,10 @@ def entropy_from_phrase(
         raise ValueError("invalid phrase: %s" % report.reason)
     return bytes.fromhex(report.entropy_hex)
 
+
+def phrase_to_seed(
+    phrase: str,
+    passphrase: str = "",
+    rounds: int = PBKDF2_ROUNDS,
+) -> bytes:
+    """Derive the 64 byte BIP39 seed using PBKDF2-HMAC-SHA512."""
