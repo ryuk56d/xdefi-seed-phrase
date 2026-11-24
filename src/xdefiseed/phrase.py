@@ -132,3 +132,10 @@ def phrase_to_seed(
     rounds: int = PBKDF2_ROUNDS,
 ) -> bytes:
     """Derive the 64 byte BIP39 seed using PBKDF2-HMAC-SHA512."""
+    normalized = normalize_phrase(phrase)
+    salt = "mnemonic" + normalize_phrase(passphrase)
+    return hashlib.pbkdf2_hmac(
+        "sha512",
+        normalized.encode("utf-8"),
+        salt.encode("utf-8"),
+        rounds,
