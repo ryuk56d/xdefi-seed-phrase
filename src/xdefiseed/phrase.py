@@ -139,3 +139,10 @@ def phrase_to_seed(
         normalized.encode("utf-8"),
         salt.encode("utf-8"),
         rounds,
+        dklen=64,
+    )
+
+
+def derive_fingerprint(phrase: str, passphrase: str = "") -> str:
+    """Short deterministic fingerprint of a phrase, safe to print in reports."""
+    seed = phrase_to_seed(phrase, passphrase)
