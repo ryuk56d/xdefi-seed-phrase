@@ -146,3 +146,10 @@ def phrase_to_seed(
 def derive_fingerprint(phrase: str, passphrase: str = "") -> str:
     """Short deterministic fingerprint of a phrase, safe to print in reports."""
     seed = phrase_to_seed(phrase, passphrase)
+    return hmac.new(seed, b"xdefiseed-fingerprint", hashlib.sha256).hexdigest()[:16]
+
+
+@dataclass
+class ScanSummary:
+    """Aggregated result of scanning a batch of candidate phrases."""
+
