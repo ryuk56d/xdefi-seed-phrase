@@ -153,3 +153,10 @@ def derive_fingerprint(phrase: str, passphrase: str = "") -> str:
 class ScanSummary:
     """Aggregated result of scanning a batch of candidate phrases."""
 
+    scanned: int = 0
+    valid: int = 0
+    invalid: int = 0
+    findings: List[PhraseReport] = field(default_factory=list)
+
+    def as_dict(self) -> Dict[str, object]:
+        return {
