@@ -160,3 +160,10 @@ class ScanSummary:
 
     def as_dict(self) -> Dict[str, object]:
         return {
+            "scanned": self.scanned,
+            "valid": self.valid,
+            "invalid": self.invalid,
+            "findings": [
+                {
+                    "word_count": item.word_count,
+                    "fingerprint": derive_fingerprint(item.phrase),
