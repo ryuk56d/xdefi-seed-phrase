@@ -167,3 +167,10 @@ class ScanSummary:
                 {
                     "word_count": item.word_count,
                     "fingerprint": derive_fingerprint(item.phrase),
+                    "reason": item.reason,
+                }
+                for item in self.findings
+            ],
+        }
+
+
