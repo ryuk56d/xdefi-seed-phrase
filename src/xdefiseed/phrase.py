@@ -174,3 +174,10 @@ class ScanSummary:
         }
 
 
+def scan_backup(
+    candidates: Iterable[str],
+    wordlist: Optional[Sequence[str]] = None,
+    keep_invalid: bool = False,
+) -> ScanSummary:
+    """Scan an iterable of candidate phrases and aggregate the outcome."""
+    summary = ScanSummary()
