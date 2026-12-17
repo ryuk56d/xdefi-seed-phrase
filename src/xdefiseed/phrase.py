@@ -181,3 +181,10 @@ def scan_backup(
 ) -> ScanSummary:
     """Scan an iterable of candidate phrases and aggregate the outcome."""
     summary = ScanSummary()
+    for candidate in candidates:
+        report = validate_phrase(candidate, wordlist)
+        summary.scanned += 1
+        if report.valid:
+            summary.valid += 1
+            summary.findings.append(report)
+        else:
