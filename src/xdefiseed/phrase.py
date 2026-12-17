@@ -188,3 +188,10 @@ def scan_backup(
             summary.valid += 1
             summary.findings.append(report)
         else:
+            summary.invalid += 1
+            if keep_invalid:
+                summary.findings.append(report)
+    return summary
+
+
+def split_lines(text: str) -> List[str]:
