@@ -195,3 +195,10 @@ def scan_backup(
 
 
 def split_lines(text: str) -> List[str]:
+    """Split a backup dump into candidate phrases, one per non-empty line."""
+    return [line for line in (normalize_phrase(raw) for raw in text.splitlines()) if line]
+
+
+def parse_derivation_path(path: str) -> Tuple[int, ...]:
+    """Parse a BIP32 style derivation path into hardened/unhardened indices."""
+    cleaned = (path or "").strip()
