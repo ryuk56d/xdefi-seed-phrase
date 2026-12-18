@@ -202,3 +202,10 @@ def split_lines(text: str) -> List[str]:
 def parse_derivation_path(path: str) -> Tuple[int, ...]:
     """Parse a BIP32 style derivation path into hardened/unhardened indices."""
     cleaned = (path or "").strip()
+    if not cleaned or cleaned[0] not in ("m", "M"):
+        raise ValueError("derivation path must start with m")
+    parts = cleaned.split("/")[1:]
+    result: List[int] = []
+    for part in parts:
+        hardened = part.endswith("'")
+        digits = part[:-1] if hardened else part
