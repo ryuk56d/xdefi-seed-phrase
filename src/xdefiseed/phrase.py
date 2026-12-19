@@ -209,3 +209,10 @@ def parse_derivation_path(path: str) -> Tuple[int, ...]:
     for part in parts:
         hardened = part.endswith("'")
         digits = part[:-1] if hardened else part
+        if not digits.isdigit():
+            raise ValueError("invalid derivation segment: %s" % part)
+        value = int(digits)
+        if value >= 2 ** 31:
+            raise ValueError("derivation index out of range: %s" % part)
+        result.append(value + 2 ** 31 if hardened else value)
+    return tuple(result)
